@@ -8,6 +8,8 @@ The overriding philosophy of all of this is:
 - Share knowledge - make it easier for others to follow in my footsteps!
 - Work within the bounds of IT - who often have policies limiting your PC experience!
 
+
+
 # Making Windows a better ssh terminal
 
 ## Portable installs
@@ -68,3 +70,45 @@ ssh-add "C:\Users\<Your Username>\.ssh\id_ed25519"
 ```
 
 This will prompt you for your passphrase.  Once you enter it, the SSH key will be saved.  (Permanently!?)
+
+## Installing the public key on the remote host
+
+Once you've got your local machine set up, the next step is to make the remote machine trust your public key.  To do this, you want to edit `~/.ssh/authorized_keys` on the remote machine, and add a line with the contents of your "id_ed25519.pub" file.
+
+## SSH tricks
+
+These are a little bit hard to explain in text, but let's give it a shot:
+
+- Forwarding your agent - forwarding the SSH agent allows you to access your private key while SSH'ed into another machine.  This makes things like `git clone` work right even if your private key isn't installed on the remote host.
+- Forwarding ports - If you have a service listening on localhost on the remote machine (ie, VNC or Jupyter, vllm, etc) then you might want a secure way of interacting with it.  The ssh client can open ports on your local machine that point to ports on the remote host.
+- Establishing a proxy - If the remote host is a "bastion" or "jump" host that allows you to get through a firewall, being able to use the ssh client as a proxy might be useful.  
+
+You can look up the ssh command line switches for each of these features, but generally I find it easier to set these options in the SSH config file.  Speaking of...
+
+## SSH config file
+
+It's super annoying having to remember IP addresses and hostnames for every machine you want to SSH into.  And sometimes you want to always use the same options for multiple machines.  The SSH config file stores all this persistent info in an easy-to-edit format.
+
+This file is located on Windows at `C:\Users\<Your Username>\.ssh\config`.  If it doesn't exist, you can create it.  The file is plain text, and can be edited with Notepad or VS Code or any other text editor of your preference.
+
+The basic way to describe a remote host looks like:
+
+```
+Host <alias of remote>
+    HostName <ip or dns name of remote>
+    User <username on remote>
+```
+
+The indentation doesn't matter, although it does help separate multiple "Host"s.  
+
+## SFTP and SCP
+
+The SSH client also comes with 2 file transfer utilities.  
+
+- `scp` - or "secure copy" - good for when you want to transfer files directly from the command line, or transfer files in a script
+- `sftp` - or "secure file transfer protocol" - good for when you want an interactive way to send and receive files
+
+These utilities also obey your SSH keys, config files, etc.  So once you've set up SSH, you get these for free!
+
+# Getting the most out of the Linux command line
+
