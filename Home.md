@@ -112,6 +112,8 @@ These utilities also obey your SSH keys, config files, etc.  So once you've set 
 
 At this point, we can log into our remote Linux host very quickly!  We don't need to remember IP addresses or hostnames, or even passwords!  We can copy files back and forth, as well.  Now we can focus on making the most of our environment after we log in.
 
+### Creating your own user (and granting admin rights)
+
 ### "dotfiles" and file management
 
 "Dotfiles" are files with names that begin with a `.`.  They can often be found in your home directory, and contain configuration information that is specific to your user.
