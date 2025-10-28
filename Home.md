@@ -22,7 +22,7 @@ Honorable mention goes to [Bitvise SSH Client](https://bitvise.com/ssh-client-do
 
 Microsoft makes updated versions of OpenSSH for Windows available [over here on GitHub.](https://github.com/PowerShell/Win32-OpenSSH/releases).  If you find that you're missing a feature or having compatibility problems connecting to a ssh server, it might be a good idea to consider upgrading to a beta or preview version of the tools.  I've run preview versions for years without any stability problems.
 
-## Step 3: Setup SSH key
+### Step 3: Setup SSH key
 
 Don't you hate having to remember passwords to all of your Linux machines?  And typing them every time you want to (re)connect is a pain as well.  Many people use bad passwords, or reuse passwords in order to minimize the hassle.  But SSH keys are a much better way of solving this problem.
 
@@ -110,3 +110,22 @@ These utilities also obey your SSH keys, config files, etc.  So once you've set 
 
 # Getting the most out of the Linux command line
 
+At this point, we can log into our remote Linux host very quickly!  We don't need to remember IP addresses or hostnames, or even passwords!  We can copy files back and forth, as well.  Now we can focus on making the most of our environment after we log in.
+
+### "dotfiles" and file management
+
+"Dotfiles" are files with names that begin with a `.`.  They can often be found in your home directory, and contain configuration information that is specific to your user.
+
+Many of the tools I'll talk about in this section can be configured by creating a relevant dotfile in your home directory and adding configuration options.
+
+Since these files are text, they are easy to edit and manage.
+
+Backing up and syncing your config across multiple machines can be a pain, but with tools like Git (and Github!) you can make the whole process trivial.
+
+This repository is designed as an example of how you could use git for this purpose!
+
+### Shell Functions
+
+### tmux
+
+### pipx
