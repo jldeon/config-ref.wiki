@@ -155,6 +155,8 @@ Since these files are text, they are easy to edit and manage.
 
 Backing up and syncing your config across multiple machines can be a pain, but with tools like Git (and Github!) you can make the whole process trivial.
 
+**git is great for config file management!**
+
 This repository is designed as an example of how you could use git for this purpose!
 
 For this pretty basic use case, you only really need to know a few git commands:
@@ -211,9 +213,31 @@ If you install my `config-ref` repo into your Linux host, you will find that eve
 
 There are a ton of tmux commands, but it is enough to know the following:
 
-- `Ctrl-a Ctrl-D` - (note the capital D!) - detach from the current session.  That is, drop out of tmux so you can log out of the terminal session while tmux continues to run.
-- Ctrl-a - - (
+- `Ctrl-a Ctrl-d` - detach from the current session.  That is, drop out of tmux so you can log out of the terminal session while tmux continues to run.
+- `Ctrl-a -` - Split the current terminal (tmux calls this a "pane"), creating another
+ `Ctrl-a c` - Create a new tab (tmux calls this a "window") for even more terminals
+
+Using the mouse, you can drag the line between terminals to change how big each one is.  You can also click the names of the tabs at the top to switch between them.  The scroll wheel lets you see the history of each terminal.
 
 ### pipx
 
+`pipx` is a handy utility for installing *other* utilities.  It makes it easy to install tools that are python based.  
+
+We used to install these tools using `pip` directly, but this has a habit of breaking OS packages.  `pipx` creates a Python virtualenv for each tool, and installs its dependencies, making the tool available in your user's environment.
+
+```
+sudo apt-get update
+sudo apt-get install pipx
+```
+
 ### apprise
+
+`apprise` is a tool that can be used for sending notifications to other systems from the Linux command line.
+
+```
+pipx install apprise
+```
+
+It works great with both Slack and Teams, for instance!
+[
+](https://github.com/caronc/apprise/wiki/Notify_workflows)
