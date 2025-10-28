@@ -12,19 +12,17 @@ The overriding philosophy of all of this is:
 
 # Making Windows a better ssh terminal
 
-## Portable installs
-
-## SSH clients
+### Step 1: Pick a SSH client
 
 There are a bunch of clients out there, but as of this writing, the best is probably the "Terminal" app that comes with Windows.  Windows includes most of the "standard" OpenSSH client suite as part of its command line tools, and combining that with Terminal, you can easily connect to remote machines, transfer files, etc.
 
 Honorable mention goes to [Bitvise SSH Client](https://bitvise.com/ssh-client-download).  If you have a reason for the extra features it offers (ie, persistent SSH connections, a SFTP file browser), then it is worth looking into.  
 
-## Updating OpenSSH
+### Step 2: Update OpenSSH
 
 Microsoft makes updated versions of OpenSSH for Windows available [over here on GitHub.](https://github.com/PowerShell/Win32-OpenSSH/releases).  If you find that you're missing a feature or having compatibility problems connecting to a ssh server, it might be a good idea to consider upgrading to a beta or preview version of the tools.  I've run preview versions for years without any stability problems.
 
-## SSH keys
+## Step 3: Setup SSH key
 
 Don't you hate having to remember passwords to all of your Linux machines?  And typing them every time you want to (re)connect is a pain as well.  Many people use bad passwords, or reuse passwords in order to minimize the hassle.  But SSH keys are a much better way of solving this problem.
 
@@ -49,7 +47,7 @@ The ".pub" file contains the **public** part of the key, and the file with no ex
 
 Realistically, most people only need one keypair for all their work activities.  **There's no need to go through these steps again unless you lose your key, or your passphrase leaks, etc**. 
 
-## SSH agent on Windows
+### Step 4: Start the SSH agent on Windows
 
 SSH keys are great, but you still have to type your passphrase occasionally, and if you SSH while SSH'ed, you would have to install your private key everywhere you want to SSH from.  That's where a "SSH agent" comes in handy.  
 
@@ -71,11 +69,11 @@ ssh-add "C:\Users\<Your Username>\.ssh\id_ed25519"
 
 This will prompt you for your passphrase.  Once you enter it, the SSH key will be saved.  (Permanently!?)
 
-## Installing the public key on the remote host
+### Step 5: Installing the public key on the remote host
 
 Once you've got your local machine set up, the next step is to make the remote machine trust your public key.  To do this, you want to edit `~/.ssh/authorized_keys` on the remote machine, and add a line with the contents of your "id_ed25519.pub" file.
 
-## SSH tricks
+### Step 6: SSH tricks
 
 These are a little bit hard to explain in text, but let's give it a shot:
 
@@ -85,7 +83,7 @@ These are a little bit hard to explain in text, but let's give it a shot:
 
 You can look up the ssh command line switches for each of these features, but generally I find it easier to set these options in the SSH config file.  Speaking of...
 
-## SSH config file
+### Step 7: SSH config file
 
 It's super annoying having to remember IP addresses and hostnames for every machine you want to SSH into.  And sometimes you want to always use the same options for multiple machines.  The SSH config file stores all this persistent info in an easy-to-edit format.
 
@@ -101,7 +99,7 @@ Host <alias of remote>
 
 The indentation doesn't matter, although it does help separate multiple "Host"s.  
 
-## SFTP and SCP
+### Step 8: Learn about SFTP and SCP
 
 The SSH client also comes with 2 file transfer utilities.  
 
