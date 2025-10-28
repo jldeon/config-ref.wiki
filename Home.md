@@ -114,9 +114,40 @@ At this point, we can log into our remote Linux host very quickly!  We don't nee
 
 ### Creating your own user (and granting admin rights)
 
-### "dotfiles" and file management
+Often, you will get a Linux system and only know the root login and password.  
 
-"Dotfiles" are files with names that begin with a `.`.  They can often be found in your home directory, and contain configuration information that is specific to your user.
+I prefer to have a "regular" user with admin access, as it's easier to avoid making mistakes and damaging the OS this way.
+
+To add a new user, first log in as root.  Then run:
+
+```
+# template:
+adduser $NEW_USER_NAME
+
+
+# example:
+adduser m_jordan
+```
+
+...where `$NEW_USER_NAME` is the username you wish to use to log in as.
+
+If you want to grant sudo (admin) rights to yourself, one pretty universal way is (again, as root):
+
+```
+# template:
+echo '%$NEW_USER_NAME ALL=(ALL:ALL) NOPASSWD: ALL' > /etc/sudoers.d/00-$NEW_USER_NAME-sudo
+
+
+# example:
+echo '%m_jordan ALL=(ALL:ALL) NOPASSWD: ALL' > /etc/sudoers.d/00-m_jordan-sudo
+```
+
+Note the `%` right before `$NEW_USER_NAME`, as that's a little strange looking, but it's not a typo.
+
+
+### "dotfiles" and config file management
+
+"Dotfiles" are files with names that begin with a `.`.  They can often be found in your home directory, and contain configuration information that is specific to your user.  They are normally 'hidden' by default when you `ls` in a directory.
 
 Many of the tools I'll talk about in this section can be configured by creating a relevant dotfile in your home directory and adding configuration options.
 
@@ -126,8 +157,63 @@ Backing up and syncing your config across multiple machines can be a pain, but w
 
 This repository is designed as an example of how you could use git for this purpose!
 
+For this pretty basic use case, you only really need to know a few git commands:
+
+```
+# "Clone" a repo, basically making a local copy of it
+git clone <repository url> <optional directory name for your clone>
+
+# Check to see what files have changed
+git status
+
+# See all the changes
+git diff
+
+# Add files to the next commit (ie, mark them for the next backup/checkpoint)
+git add <filename> <filename>
+
+# Make a new commit, saving the current state of the added files.  
+# Will open a text editor so you can make a note about the changes
+git commit
+
+# Copy the state of your local copy to the remote you cloned from
+# (ie, make a remote backup)
+git push
+```
+
 ### Shell Functions
+
+Linux shell commands can be pretty complex, with lots of flags, switches, etc.  Sometimes, you might want a shortcut to help you, so you don't have to remember (and type!) all the fiddly bits.  Shell functions help a lot here!
+
+You can put shell functions in your `~/.bashrc` if you want, or this repository has a file called `sh-func.cfg` that makes them easier to take from one system to another.
+
+Here's an example.  Often I want to search a directory of source code, while skipping any git directories and only searching in the relevant source files.  It's possible to do this with `grep` but it can quickly become a very long command line.  
+
+I made this shell function to speed things up:
+
+```
+function qgrep() {
+    echo "----------"
+    grep -IRn --exclude-dir="*\.git*" --include=\*.{java,cpp,c,cc,h,hpp,xml,py,mk,sh,jinja} --include=Makefile --include=CMakeLists.txt --include=Jenkins\* --include=Dockerfile\* "$*"
+}
+```
+
+Now I can just type `qgrep` and then my search string, and not have to worry about how to include or exclude specific file types.
 
 ### tmux
 
+`tmux` is an extremely powerful program.  It allows you to keep shell commands running while you disconnect from the Linux machine.  It also allows you to save the current state of what you are working on and resume it later.  On top of that, it can break a single Linux terminal session into as many different shell sessions as you want.
+
+`tmux` is also pretty complex, since it has a million configuration options and preferences.  I've built the scripts in this repository to make getting started very easy.
+
+If you install my `config-ref` repo into your Linux host, you will find that every time you log into the Linux host, you will resume the same tmux session (named `default`) Additionally, there is a shell function `tm` that will get you back into `tmux` if you quit it.
+
+
+There are a ton of tmux commands, but it is enough to know the following:
+
+- `Ctrl-a Ctrl-D` - (note the capital D!) - detach from the current session.  That is, drop out of tmux so you can log out of the terminal session while tmux continues to run.
+- Ctrl-a - - (
+
 ### pipx
+
+### apprise
