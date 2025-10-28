@@ -230,6 +230,12 @@ sudo apt-get update
 sudo apt-get install pipx
 ```
 
+Cool `pipx`-installable tools:
+
+- `pipx install nvitop` - Monitor Nvidia GPU usage in realtime
+- `pipx install huggingface_hub` - Use the `hf` command to log in to huggingface, download models, etc
+- `pipx install --include-deps ansible` - Too big to cover here, but `ansible` is a fantastic tool for managing systems at scale
+
 ### apprise
 
 `apprise` is a tool that can be used for sending notifications to other systems from the Linux command line.
@@ -239,5 +245,5 @@ pipx install apprise
 ```
 
 It works great with both Slack and Teams, for instance!
-[
-](https://github.com/caronc/apprise/wiki/Notify_workflows)
+
+[The Teams docs for apprise are located here.](https://github.com/caronc/apprise/wiki/Notify_workflows)
