@@ -135,11 +135,11 @@ If you want to grant sudo (admin) rights to yourself, one pretty universal way i
 
 ```
 # template:
-echo '%$NEW_USER_NAME ALL=(ALL:ALL) NOPASSWD: ALL' > /etc/sudoers.d/00-$NEW_USER_NAME-sudo
+echo "%$NEW_USER_NAME ALL=(ALL:ALL) NOPASSWD: ALL" > /etc/sudoers.d/00-$NEW_USER_NAME-sudo
 
 
 # example:
-echo '%m_jordan ALL=(ALL:ALL) NOPASSWD: ALL' > /etc/sudoers.d/00-m_jordan-sudo
+echo "%m_jordan ALL=(ALL:ALL) NOPASSWD: ALL" > /etc/sudoers.d/00-m_jordan-sudo
 ```
 
 Note the `%` right before `$NEW_USER_NAME`, as that's a little strange looking, but it's not a typo.
