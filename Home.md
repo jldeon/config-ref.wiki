@@ -250,6 +250,14 @@ It works great with both Slack and Teams, for instance!
 
 # Preferences & FAQ
 
+### What does install.sh do? | Why doesn't this repo check out directly into my home directory? | Isn't the config file .tmux.conf ?
+
+That's a preference of mine - I keep my special configuration files in their own folder, and symbolically link them from there.
+
+Sometimes dotfiles are located in other directories (ie, under `$HOME/.config` or something like that).  I like to keep all my customizations in the same place.
+
+But when you reach the point that you want to set up your own configuration repository, you can change the way any of this works.  This is just an example.
+
 ### Can I use this with other SSH clients?  ie, MobaXTerm?
 
 Sure!
@@ -273,5 +281,7 @@ Yep, that's called "synchronize panes mode".  The easiest way to use it would be
 ```
 bind <key> setw synchronize-panes
 ```
+
+... to the tmux.cfg file.
 
 Where `<key>` is any key, case sensitive.  (Tip: You can prepend `C-` to the key to require the control key to be held down)
