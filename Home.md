@@ -247,3 +247,31 @@ pipx install apprise
 It works great with both Slack and Teams, for instance!
 
 [The Teams docs for apprise are located here.](https://github.com/caronc/apprise/wiki/Notify_workflows)
+
+# Preferences & FAQ
+
+### Can I use this with other SSH clients?  ie, MobaXTerm?
+
+Sure!
+
+The Windows-side stuff will change at least a bit.  For example, a Windows GUI SSH client will probably not read the `config` file from the `.ssh` directory.  And the keypair format might be different.  The ssh-agent might not work the same, either.  Read the documentation for your client to confirm.
+
+However, all of the Linux-side stuff will probably stay the same.  Depending on how good the SSH client is, it might have a tougher time with displaying/auto-reconfiguring some of the fancy tmux stuff.
+
+### What's up with tmux and Ctrl-a?  Shouldn't it be Ctrl-b?
+
+`Ctrl-b` is the default "prefix" for tmux.  The "prefix" is the keyboard shortcut that you use to say "this next keypress is a tmux command."  
+
+I prefer `Ctrl-a` because `Ctrl` and `a` are closer together on the keyboard, and it's the default prefix for `screen`, which does something similar to `tmux`.
+
+You can modify `tmux.cfg` in this repository to make the prefix whatever you want.  Look for the comment `# use ctrl-a as the prefix` and change it!
+
+### Can I issue the same command to multiple tmux panes at once?
+
+Yep, that's called "synchronize panes mode".  The easiest way to use it would be to add something like:
+
+```
+bind <key> setw synchronize-panes
+```
+
+Where `<key>` is any key, case sensitive.  (Tip: You can prepend `C-` to the key to require the control key to be held down)
